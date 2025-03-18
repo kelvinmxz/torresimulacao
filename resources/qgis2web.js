@@ -9,7 +9,7 @@ var map = new ol.Map({
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([-5499650.334771, -3109121.503709, -5472938.696191, -3090901.009753], map.getSize());
+map.getView().fit([-5497679.526391, -3110374.016458, -5472188.662957, -3092166.111208], map.getSize());
 
 ////small screen definition
     var hasTouchScreen = map.getViewport().classList.contains('ol-touch');
@@ -465,13 +465,13 @@ var Abstract = new ol.control.Control({
             window.showAbstract = function() {
                 linkElement.classList.remove("project-abstract");
                 linkElement.classList.add("project-abstract-uncollapsed");
-                linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>130</b><br />Última atualização: <b>24/02/2025</b><br />';
+                linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>130</b><br />Última atualização: <b>18/03/2025</b><br />';
             }
 
             hideAbstract();
         } else {
             linkElement.classList.add("project-abstract-uncollapsed");
-            linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>130</b><br />Última atualização: <b>24/02/2025</b><br />';
+            linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>130</b><br />Última atualização: <b>18/03/2025</b><br />';
         }
 
         titleElement.appendChild(linkElement);

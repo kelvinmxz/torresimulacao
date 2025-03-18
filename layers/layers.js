@@ -77,15 +77,15 @@ var lyr_SitesAtivos_4 = new ol.layer.Vector({
 lyr_GoogleRoad_0.setVisible(true);lyr_LimitesMunicipais_1.setVisible(true);lyr_Cobertura_2.setVisible(true);lyr_SitesPlanejados_3.setVisible(true);lyr_SitesAtivos_4.setVisible(true);
 var layersList = [lyr_GoogleRoad_0,lyr_LimitesMunicipais_1,lyr_Cobertura_2,lyr_SitesPlanejados_3,lyr_SitesAtivos_4];
 lyr_LimitesMunicipais_1.set('fieldAliases', {'fid': 'fid', 'Cidade': 'Cidade', });
-lyr_Cobertura_2.set('fieldAliases', {'fid': 'fid', 'layer': 'Tecnologia', });
+lyr_Cobertura_2.set('fieldAliases', {'fid': 'fid', 'Lower_Bound': 'Lower_Bound', 'Upper_Bound': 'Upper_Bound', 'layer': 'Tecnologia', 'path': 'path', });
 lyr_SitesPlanejados_3.set('fieldAliases', {'Site ID': 'Site ID', 'Latitude': 'Latitude', 'Longitude': 'Longitude', });
 lyr_SitesAtivos_4.set('fieldAliases', {'Site ID': 'Site ID', 'Latitude': 'Latitude', 'Longitude': 'Longitude', 'Ativo logicamente': 'Ativo logicamente', });
 lyr_LimitesMunicipais_1.set('fieldImages', {'fid': 'TextEdit', 'Cidade': 'TextEdit', });
-lyr_Cobertura_2.set('fieldImages', {'fid': '', 'layer': 'TextEdit', });
+lyr_Cobertura_2.set('fieldImages', {'fid': '', 'Lower_Bound': '', 'Upper_Bound': '', 'layer': 'TextEdit', 'path': '', });
 lyr_SitesPlanejados_3.set('fieldImages', {'Site ID': 'TextEdit', 'Latitude': 'TextEdit', 'Longitude': 'TextEdit', });
-lyr_SitesAtivos_4.set('fieldImages', {'Site ID': 'TextEdit', 'Latitude': 'TextEdit', 'Longitude': 'TextEdit', 'Ativo logicamente': '', });
+lyr_SitesAtivos_4.set('fieldImages', {'Site ID': 'TextEdit', 'Latitude': 'TextEdit', 'Longitude': 'TextEdit', 'Ativo logicamente': 'TextEdit', });
 lyr_LimitesMunicipais_1.set('fieldLabels', {'fid': 'hidden field', 'Cidade': 'hidden field', });
-lyr_Cobertura_2.set('fieldLabels', {'fid': 'hidden field', 'layer': 'inline label - always visible', });
+lyr_Cobertura_2.set('fieldLabels', {'fid': 'hidden field', 'Lower_Bound': 'hidden field', 'Upper_Bound': 'hidden field', 'layer': 'inline label - always visible', 'path': 'hidden field', });
 lyr_SitesPlanejados_3.set('fieldLabels', {'Site ID': 'inline label - always visible', 'Latitude': 'hidden field', 'Longitude': 'hidden field', });
 lyr_SitesAtivos_4.set('fieldLabels', {'Site ID': 'inline label - always visible', 'Latitude': 'hidden field', 'Longitude': 'hidden field', 'Ativo logicamente': 'hidden field', });
 lyr_SitesAtivos_4.on('precompose', function(evt) {
