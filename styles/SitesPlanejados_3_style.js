@@ -7,7 +7,8 @@ var style_SitesPlanejados_3 = function(feature, resolution){
         variables: {}
     };
     
-    var labelText = ""; var value = feature.get("");
+    var labelText = ""; 
+    var value = feature.get("");
     var labelFont = "13.0px \'Arial\', sans-serif";
     var labelFill = "#e31a1c";
     var bufferColor = "";

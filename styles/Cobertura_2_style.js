@@ -27,7 +27,8 @@ var style_Cobertura_2 = function(feature, resolution){
         variables: {}
     };
     
-    var labelText = ""; var value = feature.get("layer");
+    var labelText = ""; 
+    var value = feature.get("layer");
     var labelFont = "10px, sans-serif";
     var labelFill = "#000000";
     var bufferColor = "";
