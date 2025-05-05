@@ -9,7 +9,7 @@ var map = new ol.Map({
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([-5497335.278299, -3109040.034638, -5473270.948431, -3091169.755237], map.getSize());
+map.getView().fit([-5497346.577188, -3108901.800040, -5473602.693857, -3091269.616852], map.getSize());
 
 ////small screen definition
     var hasTouchScreen = map.getViewport().classList.contains('ol-touch');
@@ -466,7 +466,7 @@ var Abstract = new ol.control.Control({
 
         var linkElement = document.createElement('a');
 
-        if (210 > 240) {
+        if (209 > 240) {
             linkElement.setAttribute("onmouseenter", "showAbstract()");
             linkElement.setAttribute("onmouseleave", "hideAbstract()");
             linkElement.innerHTML = 'i';
@@ -480,13 +480,13 @@ var Abstract = new ol.control.Control({
             window.showAbstract = function() {
                 linkElement.classList.remove("project-abstract");
                 linkElement.classList.add("project-abstract-uncollapsed");
-                linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>207 (+15)</b><br />Última atualização: <b>15/04/2025</b><br />';
+                linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>216 (+9)</b><br />Última atualização: <b>05/05/2025</b><br />';
             }
 
             hideAbstract();
         } else {
             linkElement.classList.add("project-abstract-uncollapsed");
-            linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>207 (+15)</b><br />Última atualização: <b>15/04/2025</b><br />';
+            linkElement.innerHTML = 'Mapa de cobertura parcial da rede Unifique para uso INTERNO apenas. Ferramenta auxiliar de decisão para o lançamento comercial das cidades.<br /><br />Sites ativos: <b>216 (+9)</b><br />Última atualização: <b>05/05/2025</b><br />';
         }
 
         titleElement.appendChild(linkElement);
