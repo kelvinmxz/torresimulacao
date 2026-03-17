@@ -1,15 +1,18 @@
 
+var cityExtent = [-5487936, -3079645, -5456304, -3026110];
+
 var map = new ol.Map({
     target: 'map',
     renderer: 'canvas',
     layers: layersList,
     view: new ol.View({
-         maxZoom: 28, minZoom: 1
+         maxZoom: 28, minZoom: 10,
+         extent: cityExtent
     })
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([-5496854.282737, -3108938.382110, -5472990.714947, -3091216.895814], map.getSize());
+map.getView().fit(cityExtent, map.getSize());
 
 ////small screen definition
     var hasTouchScreen = map.getViewport().classList.contains('ol-touch');

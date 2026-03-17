@@ -25,7 +25,7 @@ var wms_layers = [];
             })
         });
 var format_LimitesMunicipais_2 = new ol.format.GeoJSON();
-var features_LimitesMunicipais_2 = format_LimitesMunicipais_2.readFeatures(json_LimitesMunicipais_2, 
+var features_LimitesMunicipais_2 = format_LimitesMunicipais_2.readFeatures(json_LimitesMunicipais_2,
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_LimitesMunicipais_2 = new ol.source.Vector({
     attributions: ' ',
@@ -40,7 +40,7 @@ var lyr_LimitesMunicipais_2 = new ol.layer.Vector({
                 title: '<img src="styles/legend/LimitesMunicipais_2.png" /> Limites Municipais'
             });
 var format_Cobertura4G_3 = new ol.format.GeoJSON();
-var features_Cobertura4G_3 = format_Cobertura4G_3.readFeatures(json_Cobertura4G_3, 
+var features_Cobertura4G_3 = format_Cobertura4G_3.readFeatures(json_Cobertura4G_3,
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Cobertura4G_3 = new ol.source.Vector({
     attributions: ' ',
@@ -55,7 +55,7 @@ var lyr_Cobertura4G_3 = new ol.layer.Vector({
                 title: '<img src="styles/legend/Cobertura4G_3.png" /> Cobertura 4G'
             });
 var format_Cobertura5G_4 = new ol.format.GeoJSON();
-var features_Cobertura5G_4 = format_Cobertura5G_4.readFeatures(json_Cobertura5G_4, 
+var features_Cobertura5G_4 = format_Cobertura5G_4.readFeatures(json_Cobertura5G_4,
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Cobertura5G_4 = new ol.source.Vector({
     attributions: ' ',
@@ -70,7 +70,7 @@ var lyr_Cobertura5G_4 = new ol.layer.Vector({
                 title: '<img src="styles/legend/Cobertura5G_4.png" /> Cobertura 5G'
             });
 var format_SitesPlanejados_5 = new ol.format.GeoJSON();
-var features_SitesPlanejados_5 = format_SitesPlanejados_5.readFeatures(json_SitesPlanejados_5, 
+var features_SitesPlanejados_5 = format_SitesPlanejados_5.readFeatures(json_SitesPlanejados_5,
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_SitesPlanejados_5 = new ol.source.Vector({
     attributions: ' ',
@@ -85,7 +85,7 @@ var lyr_SitesPlanejados_5 = new ol.layer.Vector({
                 title: '<img src="styles/legend/SitesPlanejados_5.png" /> Sites Planejados'
             });
 var format_SitesAtivos_6 = new ol.format.GeoJSON();
-var features_SitesAtivos_6 = format_SitesAtivos_6.readFeatures(json_SitesAtivos_6, 
+var features_SitesAtivos_6 = format_SitesAtivos_6.readFeatures(json_SitesAtivos_6,
             {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_SitesAtivos_6 = new ol.source.Vector({
     attributions: ' ',

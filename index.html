@@ -46,12 +46,132 @@
         }
         </style>
         <title>Mapa INTERNO de cobertura móvel</title>
+
+        <style>
+        /* ── Add Tower button ── */
+        #add-tower-control {
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+        #add-tower-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background: #2196F3 !important;
+            color: #fff !important;
+            border: none;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        #add-tower-btn:hover { background: #1565C0 !important; }
+        #add-tower-btn.active { background: #e53935 !important; }
+        #add-tower-btn.active:hover { background: #b71c1c !important; }
+
+        /* ── Modal overlay ── */
+        #add-tower-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #add-tower-modal-inner {
+            background: #fff;
+            border-radius: 8px;
+            padding: 24px 28px;
+            width: 320px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            font-family: Arial, sans-serif;
+        }
+        #add-tower-modal-inner h3 {
+            margin: 0 0 16px;
+            font-size: 16px;
+            color: #1a237e;
+        }
+        #add-tower-modal-inner label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #555;
+            font-weight: 600;
+        }
+        #add-tower-modal-inner label input,
+        #add-tower-modal-inner label select {
+            display: block;
+            width: 100%;
+            margin-top: 4px;
+            padding: 7px 9px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            box-sizing: border-box;
+            background: #fafafa;
+        }
+        #add-tower-modal-inner label input[readonly] { color: #888; }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .modal-buttons button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #tower-save-btn  { background: #2196F3; color: #fff; }
+        #tower-save-btn:hover  { background: #1565C0; }
+        #tower-cancel-btn { background: #eee; color: #444; }
+        #tower-cancel-btn:hover { background: #ddd; }
+        #tower-site-id-error { color: #e53935; font-size: 12px; margin-top: 4px; display: none; }
+        </style>
     </head>
     <body>
         <div id="map">
             <div id="popup" class="ol-popup">
                 <a href="#" id="popup-closer" class="ol-popup-closer"></a>
                 <div id="popup-content"></div>
+            </div>
+        </div>
+
+        <!-- Add Tower Modal -->
+        <div id="add-tower-modal">
+            <div id="add-tower-modal-inner">
+                <h3>&#128329; Nova Torre</h3>
+                <label>Site ID
+                    <input type="text" id="tower-site-id" placeholder="Ex: SCJGS21" maxlength="20" />
+                    <span id="tower-site-id-error">Informe o Site ID</span>
+                </label>
+                <label>Tipo
+                    <select id="tower-tipo">
+                        <option value="ativo">Site Ativo</option>
+                        <option value="planejado">Site Planejado</option>
+                    </select>
+                </label>
+                <label>Raio de Cobertura (m)
+                    <input type="number" id="tower-radius" value="1500" min="100" max="30000" step="100" />
+                </label>
+                <label>Latitude
+                    <input type="text" id="tower-lat" readonly />
+                </label>
+                <label>Longitude
+                    <input type="text" id="tower-lon" readonly />
+                </label>
+                <div class="modal-buttons">
+                    <button id="tower-save-btn">Salvar</button>
+                    <button id="tower-cancel-btn">Cancelar</button>
+                </div>
             </div>
         </div>
         <script src="resources/qgis2web_expressions.js"></script>
@@ -66,5 +186,161 @@
         <script src="./layers/layers.js" type="text/javascript"></script> 
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
+
+        <script>
+        // ── Adicionar Torre (Add Tower) feature ──
+        (function () {
+            var addTowerActive = false;
+
+            // ── Cobertura Simulada (camada vermelha) ──
+            var jsonSource_SimulatedCoverage = new ol.source.Vector({});
+            var lyr_SimulatedCoverage = new ol.layer.Vector({
+                title: 'Cobertura Simulada',
+                source: jsonSource_SimulatedCoverage,
+                style: new ol.style.Style({
+                    fill: new ol.style.Fill({ color: 'rgba(220, 50, 50, 0.2)' }),
+                    stroke: new ol.style.Stroke({ color: 'rgba(200, 30, 30, 0.85)', width: 2, lineDash: [8, 5] })
+                })
+            });
+            map.addLayer(lyr_SimulatedCoverage);
+
+            // ── Control button ──
+            var btnEl = document.createElement('button');
+            btnEl.id = 'add-tower-btn';
+            btnEl.title = 'Adicionar nova torre no mapa';
+            btnEl.innerHTML = '&#128329; Adicionar Torre';
+
+            var ctrlDiv = document.createElement('div');
+            ctrlDiv.id = 'add-tower-control';
+            ctrlDiv.className = 'ol-unselectable ol-control';
+            ctrlDiv.appendChild(btnEl);
+
+            // Add as an OL control so it is managed by the map
+            var addTowerControl = new ol.control.Control({
+                element: ctrlDiv,
+                target: 'top-right-container'
+            });
+            map.addControl(addTowerControl);
+
+            // ── Activate / deactivate draw mode ──
+            btnEl.addEventListener('click', function () {
+                addTowerActive = !addTowerActive;
+                if (addTowerActive) {
+                    sketch = 'adding-tower'; // suppresses qgis2web popup on click
+                    document.getElementById('map').style.cursor = 'crosshair';
+                    btnEl.classList.add('active');
+                    btnEl.innerHTML = '&#10006; Cancelar';
+                } else {
+                    deactivate();
+                }
+            });
+
+            // ── Map click ──
+            map.on('singleclick', function (evt) {
+                if (!addTowerActive) return;
+                var lonLat = ol.proj.toLonLat(evt.coordinate);
+                document.getElementById('tower-lat').value = lonLat[1].toFixed(6);
+                document.getElementById('tower-lon').value = lonLat[0].toFixed(6);
+                document.getElementById('tower-site-id').value = '';
+                document.getElementById('tower-site-id-error').style.display = 'none';
+                document.getElementById('add-tower-modal').style.display = 'flex';
+                setTimeout(function () {
+                    document.getElementById('tower-site-id').focus();
+                }, 50);
+            });
+
+            // ── Save button ──
+            document.getElementById('tower-save-btn').addEventListener('click', function () {
+                var siteId = document.getElementById('tower-site-id').value.trim();
+                if (!siteId) {
+                    document.getElementById('tower-site-id-error').style.display = 'block';
+                    document.getElementById('tower-site-id').focus();
+                    return;
+                }
+                var tipo   = document.getElementById('tower-tipo').value;
+                var lat    = parseFloat(document.getElementById('tower-lat').value);
+                var lon    = parseFloat(document.getElementById('tower-lon').value);
+                var radius = parseFloat(document.getElementById('tower-radius').value) || 1500;
+                addTowerToMap(siteId, tipo, lon, lat, radius, true);
+                closeModal();
+                deactivate();
+            });
+
+            // ── Cancel button ──
+            document.getElementById('tower-cancel-btn').addEventListener('click', function () {
+                closeModal();
+                deactivate();
+            });
+
+            // ── ESC key ──
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    if (document.getElementById('add-tower-modal').style.display === 'flex') {
+                        closeModal();
+                        deactivate();
+                    }
+                }
+            });
+
+            // ── Add a feature to the appropriate layer ──
+            function addTowerToMap(siteId, tipo, lon, lat, radius, save) {
+                var coords = ol.proj.fromLonLat([lon, lat]);
+                var props = {
+                    'Site ID': siteId,
+                    'Latitude': lat,
+                    'Longitude': lon
+                };
+                if (tipo === 'ativo') {
+                    props['Ativo logicamente'] = new Date().toLocaleDateString('pt-BR');
+                }
+                var feature = new ol.Feature(props);
+                feature.setGeometry(new ol.geom.Point(coords));
+                if (tipo === 'ativo') {
+                    jsonSource_SitesAtivos_6.addFeature(feature);
+                } else {
+                    jsonSource_SitesPlanejados_5.addFeature(feature);
+                }
+                // Cobertura simulada: círculo vermelho
+                var r = radius || 1500;
+                var coverageFeature = new ol.Feature({ 'Site ID': siteId });
+                coverageFeature.setGeometry(new ol.geom.Circle(coords, r));
+                jsonSource_SimulatedCoverage.addFeature(coverageFeature);
+                if (save) persistTower(siteId, tipo, lon, lat, r);
+            }
+
+            // ── localStorage persistence ──
+            function persistTower(siteId, tipo, lon, lat, radius) {
+                var list = loadStorage();
+                list.push({ siteId: siteId, tipo: tipo, lon: lon, lat: lat, radius: radius || 1500 });
+                localStorage.setItem('customTowers', JSON.stringify(list));
+            }
+
+            function loadStorage() {
+                try {
+                    var raw = localStorage.getItem('customTowers');
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            // Load towers saved in previous sessions
+            loadStorage().forEach(function (t) {
+                addTowerToMap(t.siteId, t.tipo, t.lon, t.lat, t.radius || 1500, false);
+            });
+
+            function closeModal() {
+                document.getElementById('add-tower-modal').style.display = 'none';
+            }
+
+            function deactivate() {
+                addTowerActive = false;
+                sketch = undefined;
+                document.getElementById('map').style.cursor = '';
+                btnEl.classList.remove('active');
+                btnEl.innerHTML = '&#128329; Adicionar Torre';
+            }
+        }());
+        </script>
     </body>
 </html>
